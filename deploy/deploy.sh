@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TOKEY 监控系统 - 服务器部署脚本
+# 混元ToKen监控平台 - 服务器部署脚本
 # 由 webhook 或手动触发：拉取代码 → 校验 → 原子切换 → 健康检查 → 失败自动回滚
 # 用法：bash deploy/deploy.sh
 set -euo pipefail

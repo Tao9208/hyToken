@@ -1,5 +1,5 @@
 /**
- * TOKEY 监控系统 - 安全 Webhook 接收器（零依赖）
+ * 混元ToKen监控平台 - 安全 Webhook 接收器（零依赖）
  *
  * 作用：Git 仓库收到 push 后，托管平台调用本服务；校验签名通过后触发 deploy.sh。
  * 安全设计：

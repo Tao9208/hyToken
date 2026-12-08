@@ -41,6 +41,14 @@ git reset --hard "origin/${BRANCH}" || die "git reset 失败（分支：$BRANCH�
 NEW_COMMIT="$(git rev-parse HEAD)"
 log "目标版本：${NEW_COMMIT}"
 
+# ---------- 2.5 缓存破坏：每次部署自动刷新前端资源版本号 ----------
+# index.html 里所有 ?v=数字 会被替换为本次部署时间戳，浏览器因此重新下载 JS/CSS
+CACHE_BUST="$(date +%s)"
+if [ -f "$APP_DIR/index.html" ]; then
+  sed -i -E "s/\?v=[0-9]+/?v=${CACHE_BUST}/g" "$APP_DIR/index.html"
+  log "前端资源版本号已刷新：${CACHE_BUST}"
+fi
+
 # ---------- 3. 部署前校验：语法 + 健康检查脚本 ----------
 node --version >/dev/null 2>&1 || die "未安装 Node.js"
 node --check server.js || die "server.js 语法检查失败"

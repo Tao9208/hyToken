@@ -1,0 +1,13 @@
+{
+  "name": "tokey-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TOKEY 消耗与余量实时监控（静态前端 + 同源代理）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

@@ -1,0 +1,47 @@
+# TOKEY 监控系统 - Nginx 反向代理示例
+# 放到 /etc/nginx/conf.d/tokey.conf 后按实际域名/证书修改
+
+server {
+    listen 80;
+    server_name tokey.example.com;
+    # 证书配置好后取消下面这行注释，强制 HTTPS
+    # return 301 https://$host$request_uri;
+
+    client_max_body_size 1m;
+
+    # 主站：Node 服务
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # Webhook：只把这个路径转给本地接收器，且IP白名单按你的Git平台补齐
+    # location /deploy {
+    #     allow 140.82.112.0/20;   # GitHub Webhook 示例网段，请按平台实际IP调整
+    #     deny all;
+    #     proxy_pass http://127.0.0.1:9001/deploy;
+    #     proxy_set_header Host $host;
+    # }
+}
+
+# HTTPS 版本（用 certbot 签发证书后启用）
+# server {
+#     listen 443 ssl http2;
+#     server_name tokey.example.com;
+#     ssl_certificate     /etc/letsencrypt/live/tokey.example.com/fullchain.pem;
+#     ssl_certificate_key /etc/letsencrypt/live/tokey.example.com/privkey.pem;
+#     location / {
+#         proxy_pass http://127.0.0.1:3000;
+#         proxy_set_header Host $host;
+#         proxy_set_header X-Real-IP $remote_addr;
+#         proxy_set_header X-Forwarded-Proto $scheme;
+#     }
+#     location /deploy {
+#         proxy_pass http://127.0.0.1:9001/deploy;
+#     }
+# }

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="TOKEY 消耗与余量实时监控：每 5 秒自动查询各 AI 平台 API 余量、消耗趋势与异常状态">
+  <title>TOKEY 消耗与余量监控</title>
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部导航：毛玻璃 + 轮询倒计时 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" id="logo" aria-hidden="true"></span>
+        <div style="min-width:0">
+          <h1>TOKEY 消耗与余量</h1>
+          <p class="brand-sub" id="brandSub">实时监控 · 每 5 秒自动查询</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="live" id="live" data-state="running" title="自动查询状态">
+          <span class="live-ring" id="liveRing"></span>
+          <span class="live-text num" id="liveText">轮询中</span>
+        </div>
+        <button class="btn ghost" id="btnRefresh" data-act="refresh">立即刷新</button>
+        <button class="btn ghost" id="btnPause" data-act="toggle-pause">暂停</button>
+        <button class="btn primary" id="btnSettings" data-act="open-settings">设置</button>
+        <button class="btn ghost" id="btnLogout" hidden>退出</button>
+      </div>
+
+      <div class="pulse" aria-hidden="true"><i id="pulseBar"></i></div>
+    </header>
+
+    <main class="main">
+      <!-- 总览 -->
+      <section class="summary" id="summary" aria-label="总览"></section>
+
+      <!-- 筛选 -->
+      <div class="toolbar">
+        <div class="filters" id="filters" role="tablist" aria-label="状态筛选"></div>
+        <div class="toolbar-meta num" id="tickMeta"></div>
+      </div>
+
+      <!-- 接口卡片 -->
+      <section class="grid" id="grid" aria-label="接口卡片列表"></section>
+    </main>
+
+    <footer class="foot">
+      配置保存在你的账号下 · 页面按设定间隔自动查询，可在设置中管理接口与代理
+    </footer>
+  </div>
+
+  <!-- 设置浮层 -->
+  <div class="sheet-root" id="sheet" hidden>
+    <div class="scrim" id="scrim"></div>
+    <aside class="sheet" id="sheetPanel" role="dialog" aria-modal="true" aria-label="设置">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head" id="sheetHead">
+        <h2>设置</h2>
+        <button class="icon-btn" id="btnCloseSheet" data-act="close-settings" aria-label="关闭设置"></button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </aside>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- 登录门：未登录时看不到监控内容，也无法修改配置 -->
+  <div class="auth-gate" id="authGate" hidden>
+    <div class="auth-card">
+      <div class="auth-logo" aria-hidden="true">T</div>
+      <h1>TOKEY 余量监控</h1>
+      <p class="auth-sub">登录后可查看和修改你自己的接口配置</p>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" data-auth-mode="login">登录</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">注册</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label>用户名<input name="username" id="authUserInput" required minlength="3" maxlength="32" autocomplete="username" placeholder="3-32 位"></label>
+        <label>密码<input name="password" id="authPassInput" type="password" required minlength="8" autocomplete="current-password" placeholder="至少 8 位"></label>
+        <div class="auth-error" id="authError" hidden></div>
+        <button type="submit" class="btn primary" id="authSubmit">登录</button>
+      </form>
+      <div class="auth-foot">账号与配置保存在本站服务端，退出后其他人无法查看或修改</div>
+    </div>
+  </div>
+
+  <script src="js/adapters.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

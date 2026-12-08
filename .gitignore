@@ -1,0 +1,27 @@
+# ===== 敏感数据：账号、API Key、配置，绝不能提交 =====
+data/
+configs/
+*.json.bak
+
+# ===== 运行时数据：备份、锁、日志 =====
+.backups/
+.deploy.lock
+*.log
+logs/
+
+# ===== 依赖与环境 =====
+node_modules/
+.env
+.env.*
+
+# ===== 本地开发与临时验证文件 =====
+_*.html
+_*.png
+_*.json
+*.tmp
+.DS_Store
+Thumbs.db
+
+# ===== 编辑器 =====
+.vscode/
+.idea/
